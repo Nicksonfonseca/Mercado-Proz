@@ -16,6 +16,7 @@ function escreveNaTela(produtosLocalStorage) {
                     <p id="preco" class="fw-bold text-success mb-0">${formatadorMoeda.format(Number(produto.preco))}</p>
                     <p id="categoria" class="card-text text-muted">${produto.categoria}</p>
                 </div>
+                <button class="btn btn-brand m-2" id="botaoCarrinho" onclick="adicionarAoCarrinho(${produto.id})">Adicionar ao Carrinho</button>
             </div>
         </div>
     `).join("")
@@ -62,3 +63,52 @@ addEventListener("input", () => {
     const produtosFiltrados = produtosLocalStorage.filter((produto) => produto.nome.toLowerCase().includes(pesquisa))
     escreveNaTela(produtosFiltrados)
 })
+
+const carrinho = JSON.parse(localStorage.getItem("Carrinho")) || []
+
+function adicionarAoCarrinho(id) {
+    // 1 - Pegar o produto da lista principal
+    const produto = produtosLocalStorage.find(produto => produto.id === id)
+    console.log(produto)
+
+    // 2 - Verificar se ja tem no carrinho
+    const item = carrinho.find(produto => produto.id == id)
+    if (item) {
+        // Se tiver aumenta a quantidade
+        item.quantidade++
+    } else {
+        // Se não tiver adiciona com quantidade 1
+        carrinho.push({
+            id: produto.id,
+            nome: produto.nome,
+            preco: produto.preco,
+            categoria: produto.categoria,
+            quantidade: 1
+        })
+    }
+    // 3 - Salvar no LocalStorage
+localStorage.setItem("Carrinho", JSON.stringify(carrinho))
+console.table(carrinho)
+desenhaCarrinho()
+}
+
+function desenhaCarrinho() {
+    let linhas = ""
+    let unidades = 0
+    let totalCentavos = 0
+    for (let index = 0; index < carrinho.length; index++) {
+        const item = carrinho[index];
+        unidades += item.quantidade
+        const precoCentavos = Math.round(item.preco * 100)
+        totalCentavos += precoCentavos * item.quantidade
+
+        linhas += `
+        <div>
+            <strong>${item.nome}</strong>
+            <div>${item.quantidade} x ${item.preco}</div>
+        </div>
+        `
+    }
+    document.getElementById("itens-carrinho").innerHTML = linhas
+}
+desenhaCarrinho()

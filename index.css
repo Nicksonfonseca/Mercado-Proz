@@ -133,3 +133,13 @@ h1 {
 #atualizar:hover {
     background-color: rgb(2, 41, 7);
 }
+
+#botaoCarrinho {
+    background-color: rgb(20, 117, 33);
+    color: white;
+}
+
+#botaoCarrinho:hover {
+    background-color: rgb(35, 169, 71);
+    color: black;
+}

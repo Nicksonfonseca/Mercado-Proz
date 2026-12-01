@@ -30,10 +30,13 @@ formCadastro.onsubmit = (event) => {
     // 4 - usar o .push() para colocar os valores nesse JSON
     // Eu pego a variavel q eu criei no passo 3 e
     // dou push usando a variavel do passo 2
-    const indiceEdicao = formCadastro.dataset.indiceEdicao
-    if (indiceEdicao !== undefined) {
-        produtosLocalStorage[Number(indiceEdicao)] = produto
+    const indiceEditando = formCadastro.dataset.indiceEdicao
+    if (indiceEditando !== undefined) {
+        const produtoAtual = produtosLocalStorage[indiceEditando]
+        produto.id = produtoAtual.id
+        produtosLocalStorage[Number(indiceEditando)] = produto
     } else {
+        produto.id = Date.now()
         produtosLocalStorage.push(produto)
     }
 
