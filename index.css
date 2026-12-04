@@ -78,6 +78,12 @@ h1 {
         padding: 8px 14px;
     }
 
+    .header-actions {
+        position: static !important;
+        transform: none !important;
+        margin: 0 !important;
+    }
+
     #lista-produtos {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -135,11 +141,138 @@ h1 {
 }
 
 #botaoCarrinho {
-    background-color: rgb(20, 117, 33);
+    background-color: rgb(3, 78, 13);
     color: white;
+    border-color: white;
 }
 
 #botaoCarrinho:hover {
-    background-color: rgb(35, 169, 71);
-    color: black;
+    background-color: rgb(2, 41, 7);
+}
+
+#btn-carrinho {
+    background-color: rgb(3, 78, 13);
+    color: white;
+    border-color: white;
+    height: 40px;
+    width: 130px;
+}
+
+#btn-carrinho:hover {
+    background-color: rgb(2, 41, 7);
+}
+
+#btn-favoritos {
+    background-color: rgb(3, 78, 13);
+    color: white;
+    border-color: white;
+    height: 40px;
+    width: 130px;
+}
+
+#btn-favoritos:hover {
+    background-color: rgb(2, 41, 7);
+}
+
+#meu-carrinho {
+    position: fixed;
+    top: 5rem;
+    right: 1rem;
+    width: min(320px, calc(100% - 2rem));
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    z-index: 1000;
+
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e6ede5;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px #0002;
+}
+
+#lista-favoritos-container {
+    position: fixed;
+    top: 5rem;
+    left: 1rem;
+    width: min(320px, calc(100% - 2rem));
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    z-index: 1000;
+
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e6ede5;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px #0002;
+}
+
+.favoritos-btn {
+    display: block;
+    height: 30px;
+    margin: 1rem auto !important;
+}
+
+#remover {
+    background: rgb(255, 57, 57);
+    color: white;
+}
+
+#remover:hover {
+    background: rgb(167, 4, 4);
+}
+
+#adicionar {
+    background: rgb(18, 162, 38);
+    color: white;
+}
+
+#adicionar:hover {
+    background: rgb(4, 82, 8);
+}
+
+#diminiur {
+    background: rgb(65, 64, 64);
+    color: white;
+    margin-left: 5px;
+    height: 30px;
+}
+
+#diminiur:hover {
+    background: rgb(0, 0, 0);
+}
+
+#botaoAdicionar {
+    background: rgb(3, 78, 13);
+    color: white;
+}
+
+#botaoAdicionar:hover {
+    background: rgb(2, 41, 7);
+}
+
+#botaoRemover {
+    background: rgb(252, 16, 16);
+    color: white;
+}
+
+#botaoRemover:hover {
+    background: rgb(127, 3, 3);
+}
+
+#removerFavorito {
+    background: rgb(252, 16, 16);
+    color: white;
+    margin: 13px 0px 10px 4px;
+}
+
+#removerFavorito:hover {
+    background: rgb(127, 3, 3);
+}
+
+#favoritar {
+    background: rgba(255, 255, 5, 0.526);
+    color: white;
+    height: 10px;  
+    width: 50px;
+    
 }

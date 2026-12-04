@@ -15,8 +15,9 @@ function escreveNaTela(produtosLocalStorage) {
                     <h3 class="card-title h5">${produto.nome}</h3>
                     <p id="preco" class="fw-bold text-success mb-0">${formatadorMoeda.format(Number(produto.preco))}</p>
                     <p id="categoria" class="card-text text-muted">${produto.categoria}</p>
+                    <button type="button" class="btn m-3 favoritos-btn" aria-label="Adicionar aos favoritos" onclick="adicionarAoFavorito(${produto.id})" id="favoritar">✨</button>
                 </div>
-                <button class="btn btn-brand m-2" id="botaoCarrinho" onclick="adicionarAoCarrinho(${produto.id})">Adicionar ao Carrinho</button>
+                <button class="btn btn-brand m-2" id="botaoCarrinho" onclick="adicionarAoCarrinho(${produto.id})">Adicionar ao Carrinho </button>
             </div>
         </div>
     `).join("")
@@ -68,7 +69,7 @@ const carrinho = JSON.parse(localStorage.getItem("Carrinho")) || []
 
 function adicionarAoCarrinho(id) {
     // 1 - Pegar o produto da lista principal
-    const produto = produtosLocalStorage.find(produto => produto.id === id)
+    const produto = produtosLocalStorage.find(item => item.id === id)
     console.log(produto)
 
     // 2 - Verificar se ja tem no carrinho
@@ -87,9 +88,31 @@ function adicionarAoCarrinho(id) {
         })
     }
     // 3 - Salvar no LocalStorage
-localStorage.setItem("Carrinho", JSON.stringify(carrinho))
-console.table(carrinho)
-desenhaCarrinho()
+    localStorage.setItem("Carrinho", JSON.stringify(carrinho))
+    console.table(carrinho)
+    desenhaCarrinho()
+}
+
+function retirarDoCarrinho(id) {
+    const index = carrinho.findIndex(item => item.id === id)
+    const item = carrinho[index]
+
+    if (item.quantidade > 1) {
+        item.quantidade--
+    } else {
+        carrinho.splice(index, 1)
+    }
+
+    localStorage.setItem("Carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
+
+function apagarDoCarrinho(id) {
+    const index = carrinho.findIndex(produtosLocalStorage => produtosLocalStorage.id === id)
+    carrinho.splice(index, 1)
+
+    localStorage.setItem("Carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
 }
 
 function desenhaCarrinho() {
@@ -106,9 +129,98 @@ function desenhaCarrinho() {
         <div>
             <strong>${item.nome}</strong>
             <div>${item.quantidade} x ${item.preco}</div>
+            <button class="btn btn-sm btn-outline-success" onclick="adicionarAoCarrinho(${item.id})" id="adicionar">+</buttonf>
+            <button class="btn btn-sm btn-outline-success" onclick="retirarDoCarrinho(${item.id})"id="diminiur">-</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="apagarDoCarrinho(${item.id})" id="remover">x</button>
         </div>
         `
     }
     document.getElementById("itens-carrinho").innerHTML = linhas
+    document.getElementById("contador-carrinho").innerHTML = unidades
+    document.getElementById("total-carrinho").innerHTML = formatadorMoeda.format(totalCentavos / 100)
 }
 desenhaCarrinho()
+
+const btnCarrinho = document.getElementById("btn-carrinho")
+const carrinhoLateral = document.getElementById("meu-carrinho")
+const btnFavoritos = document.getElementById("btn-favoritos")
+const listaFavoritosContainer = document.getElementById("lista-favoritos-container")
+
+btnCarrinho.addEventListener("click", () => {
+    carrinhoLateral.hidden = !carrinhoLateral.hidden
+})
+
+btnFavoritos.addEventListener("click", () => {
+    listaFavoritosContainer.hidden = !listaFavoritosContainer.hidden
+})
+
+function limparCarrinho() {
+    carrinho.length = 0
+    localStorage.setItem("Carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
+
+const favoritos = JSON.parse(localStorage.getItem("Favoritos")) || []
+
+function adicionarAoFavorito(id) {
+    const produto = produtosLocalStorage.find(item => item.id === id)
+    if (!produto) {
+        return
+    }
+
+    const item = favoritos.find(produto => produto.id === id)
+    if (item) {
+        window.alert("Produto já está nos favoritos")
+    } else {
+        favoritos.push({
+            id: produto.id,
+            nome: produto.nome,
+            preco: produto.preco,
+            categoria: produto.categoria
+        })
+    }
+    localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+    console.table(favoritos)
+    desenhaFavoritos()
+}
+
+function desenhaFavoritos() {
+    const listaFavoritos = document.getElementById("lista-favoritos")
+    document.getElementById("contador-favorito").textContent = favoritos.length
+    listaFavoritos.innerHTML = favoritos.length
+        ? favoritos.map((item) => `
+            <div class="col">
+                <div class="card h-100 shadow-sm produto-card">
+                    ${item.img ? `<img src="${item.img}" class="card-img-top" alt="${item.nome}">` : ""}
+                    <div class="card-body">
+                        <h3 class="card-title h5">${item.nome}</h3>
+                        <p class="fw-bold text-success mb-0">${formatadorMoeda.format(Number(item.preco))}</p>
+                        <p class="card-text text-muted">${item.categoria}</p>
+                    </div>
+                    <button class="btn btn-brand m-2" onclick="adicionarAoCarrinho(${item.id})" id="botaoAdicionar">Adicionar ao Carrinho</button>
+                    <button class="btn btn-outline-danger m-2" onclick="removerDosFavoritos(${item.id})" id="botaoRemover">Remover dos Favoritos</button>
+                </div>
+            </div>
+        `).join("")
+        : `<div class="col-12"><div class="empty-state">Nenhum favorito adicionado</div></div>`
+}
+
+function removerDosFavoritos(id) {
+    const index = favoritos.findIndex(item => item.id === id)
+    if (index === -1) {
+        return
+    }
+
+    favoritos.splice(index, 1)
+    localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+    desenhaFavoritos()
+}
+
+function limparFavorito() {
+    favoritos.length = 0
+    localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+    desenhaFavoritos()
+}
+
+document.getElementById("contador-favorito").innerHTML = favoritos.length
+desenhaFavoritos()

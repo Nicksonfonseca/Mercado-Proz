@@ -13,44 +13,58 @@
 </head>
 
 <body>
+
     <header class="position-relative d-flex justify-content-center align-items-center">
         <h1 id="titulo" class="text-center m-0"><i class="fi fi-sr-shopping-cart"></i>Mercado Proz</h1>
-        <a href="admin.html" class="btn btn-light position-absolute end-0 me-10" id="link">Área administrativa</a>
+        <div class="header-actions position-absolute end-0 top-50 translate-middle-y me-10 d-flex gap-2">
+            <a class="btn btn-light" id="btn-favoritos">Favoritos (<span id="contador-favorito">0</span>)</a>
+            <a class="btn btn-light" id="btn-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</a>
+        </div>
+        <a href="admin.html" class="btn btn-light position-absolute start-0 ms-5" id="link">Área administrativa</a>
     </header>
-    <div class="p-11">
-        <h1>Nosso Catálogo</h1>
-        <div class="pb-5">
-            <label for="filtroCategoria">Filtrar por categoria</label>
-            <select id="filtroCategoria">
-                <option value="Todas">Todas as Categorias</option>
-            </select>
-        </div>
-        <div class="pb-5">
-            <label for="Ordenar">Ordenar</label>
-            <select id="Ordenar">
-                <option value="normal">Normal</option>
-                <option value="precoMenor">Menor preço</option>
-                <option value="precoMaior">Maior preço</option>
-            </select>
-        </div>
-        <div class="pb-5">
-            <label for="pesquisa">Pesquisar</label>
-            <input type="text" id="pesquisa" placeholder="Digite o nome do produto">
-        </div>
-        <div id="lista-produtos" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-            <!-- <article>
+    <main>
+        <div class="p-11">
+            <h1>Nosso Catálogo</h1>
+            <div class="pb-5">
+                <label for="filtroCategoria">Filtrar por categoria</label>
+                <select id="filtroCategoria">
+                    <option value="Todas">Todas as Categorias</option>
+                </select>
+            </div>
+            <div class="pb-5">
+                <label for="Ordenar">Ordenar</label>
+                <select id="Ordenar">
+                    <option value="normal">Normal</option>
+                    <option value="precoMenor">Menor preço</option>
+                    <option value="precoMaior">Maior preço</option>
+                </select>
+            </div>
+            <div class="pb-5">
+                <label for="pesquisa">Pesquisar</label>
+                <input type="text" id="pesquisa" placeholder="Digite o nome do produto">
+            </div>
+            <div id="lista-produtos" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <!-- <article>
             <h3>Nome: Arroz 5kg</h3>
             <p>Preço: R$ 24,90</p>
             <p>Categoria: Mercearia</p>
         </article>
         <hr> -->
+            </div>
         </div>
-    </div>
-    <aside id="meu-carrinho">
-        <h2>Meu carrinho</h2>
-        <div id="itens-carrinho"></div>
-        <p>Total: R$ <strong id="total-carrinho"></strong></p>
-    </aside>
+        <aside class="ps-10" id="meu-carrinho" hidden>
+            <h2>Meu carrinho</h2>
+            <button class="btn btn-sm btn-outline-danger" onclick="limparCarrinho()" id="remover">Remover Carrinho</button>
+            <div id="itens-carrinho"></div>
+            <p>Total: <strong id="total-carrinho"></strong></p>
+        </aside>
+        <aside class="ps-10" id="lista-favoritos-container" hidden>
+            <h2>Lista de Favoritos</h2>
+            <button class="btn btn-sm" onclick="limparFavorito()" id="removerFavorito">Remover favorito</button>
+            <div id="lista-favoritos" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            </div>
+        </aside>
+    </main>
     <script src="assets/js/scriptIndex.js"></script>
     <footer>
         <p class="text-center">© 2026 Mercado Proz - Todos os direitos reservados</p>
