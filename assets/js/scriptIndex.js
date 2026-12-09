@@ -3,6 +3,7 @@ const formatadorMoeda = new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL"
 })
+const favoritos = JSON.parse(localStorage.getItem("Favoritos")) || []
 
 const listaProdutos = document.getElementById("lista-produtos")
 function escreveNaTela(produtosLocalStorage) {
@@ -15,7 +16,10 @@ function escreveNaTela(produtosLocalStorage) {
                     <h3 class="card-title h5">${produto.nome}</h3>
                     <p id="preco" class="fw-bold text-success mb-0">${formatadorMoeda.format(Number(produto.preco))}</p>
                     <p id="categoria" class="card-text text-muted">${produto.categoria}</p>
-                    <button type="button" class="btn m-3 favoritos-btn" aria-label="Adicionar aos favoritos" onclick="adicionarAoFavorito(${produto.id})" id="favoritar">✨</button>
+                    <button class="favorite-button${estaFavoritado(produto.id) ? " is-favorite" : ""}" type="button"
+                        aria-label="${estaFavoritado(produto.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"
+                        aria-pressed="${estaFavoritado(produto.id)}" data-product-id="${produto.id}"
+                        onclick="adicionarAoFavorito(${produto.id})">${estaFavoritado(produto.id) ? "★" : "☆"}</button>
                 </div>
                 <button class="btn btn-brand m-2" id="botaoCarrinho" onclick="adicionarAoCarrinho(${produto.id})">Adicionar ao Carrinho </button>
             </div>
@@ -59,7 +63,7 @@ filtroCategoria.addEventListener("change", atualizaListaProdutos)
 ordenar.addEventListener("change", atualizaListaProdutos)
 
 const pesquisaInput = document.getElementById("pesquisa")
-addEventListener("input", () => {
+pesquisaInput.addEventListener("input", () => {
     const pesquisa = pesquisaInput.value.toLowerCase()
     const produtosFiltrados = produtosLocalStorage.filter((produto) => produto.nome.toLowerCase().includes(pesquisa))
     escreveNaTela(produtosFiltrados)
@@ -160,28 +164,42 @@ function limparCarrinho() {
     desenhaCarrinho()
 }
 
-const favoritos = JSON.parse(localStorage.getItem("Favoritos")) || []
-
 function adicionarAoFavorito(id) {
     const produto = produtosLocalStorage.find(item => item.id === id)
     if (!produto) {
         return
     }
 
-    const item = favoritos.find(produto => produto.id === id)
-    if (item) {
+    if (estaFavoritado(id)) {
         window.alert("Produto já está nos favoritos")
-    } else {
-        favoritos.push({
-            id: produto.id,
-            nome: produto.nome,
-            preco: produto.preco,
-            categoria: produto.categoria
-        })
+        return
     }
+
+    favoritos.push({
+        id: produto.id,
+        nome: produto.nome,
+        preco: produto.preco,
+        categoria: produto.categoria,
+        img: produto.img
+    })
     localStorage.setItem("Favoritos", JSON.stringify(favoritos))
     console.table(favoritos)
+    atualizaEstrelasFavoritos()
     desenhaFavoritos()
+}
+
+function estaFavoritado(id) {
+    return favoritos.some(item => String(item.id) === String(id))
+}
+
+function atualizaEstrelasFavoritos() {
+    document.querySelectorAll(".favorite-button").forEach((botao) => {
+        const favoritado = estaFavoritado(botao.dataset.productId)
+        botao.classList.toggle("is-favorite", favoritado)
+        botao.textContent = favoritado ? "★" : "☆"
+        botao.setAttribute("aria-label", favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos")
+        botao.setAttribute("aria-pressed", String(favoritado))
+    })
 }
 
 function desenhaFavoritos() {
@@ -213,12 +231,14 @@ function removerDosFavoritos(id) {
 
     favoritos.splice(index, 1)
     localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+    atualizaEstrelasFavoritos()
     desenhaFavoritos()
 }
 
 function limparFavorito() {
     favoritos.length = 0
     localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+    atualizaEstrelasFavoritos()
     desenhaFavoritos()
 }
 

@@ -58,7 +58,7 @@ const listaProdutos = document.getElementById("itens")
 // `` crase ${variavel}
 listaProdutos.innerHTML =
     produtosLocalStorage.map((produto, index) => `
-    <tr>
+    <tr>    
         <td>${index}</td>
         <td>${produto.nome}</td>
         <td>${formatadorMoeda.format(Number(produto.preco))}</td>

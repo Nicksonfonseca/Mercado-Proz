@@ -269,10 +269,52 @@ h1 {
     background: rgb(127, 3, 3);
 }
 
-#favoritar {
-    background: rgba(255, 255, 5, 0.526);
+.favorite-button {
+    border: 0;
+    background: transparent;
+    font-size: 1.35rem;
+    cursor: pointer;
+    color: #777;
+}
+
+.favorite-button.is-favorite {
+    color: #f5b301;
+}
+
+#btn-finalizar {
+    background-color: rgb(3, 78, 13);
     color: white;
-    height: 10px;  
-    width: 50px;
-    
+    border-color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+#btn-finalizar:hover {
+    background-color: rgb(2, 41, 7);
+}
+
+#historico {
+    background-color: rgb(3, 78, 13);
+    color: white;
+    border-color: white;
+    height: 60px;
+    width: 160px;
+    margin-left: 185px;
+    padding: 8px 14px;
+}
+
+#historico:hover {
+    background-color: rgb(2, 41, 7);
+}
+
+#inicioHistorico {
+    background-color: rgb(3, 78, 13);
+    color: white;
+    border-color: white;
+    height: 50px;
+    width: 130px;
+    margin-right: 18px;
+}
+
+#inicioHistorico:hover {
+    background-color: rgb(2, 41, 7);
 }

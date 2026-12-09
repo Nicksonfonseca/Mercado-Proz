@@ -20,7 +20,8 @@
             <a class="btn btn-light" id="btn-favoritos">Favoritos (<span id="contador-favorito">0</span>)</a>
             <a class="btn btn-light" id="btn-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</a>
         </div>
-        <a href="admin.html" class="btn btn-light position-absolute start-0 ms-5" id="link">Área administrativa</a>
+        <a href="admin.html" class="btn position-absolute start-0 ms-5" id="link">Área administrativa</a>
+        <a href="historico.html" class="btn position-absolute start-0 ms-3" id="historico">Histórico de compras</a>
     </header>
     <main>
         <div class="p-11">
@@ -57,6 +58,7 @@
             <button class="btn btn-sm btn-outline-danger" onclick="limparCarrinho()" id="remover">Remover Carrinho</button>
             <div id="itens-carrinho"></div>
             <p>Total: <strong id="total-carrinho"></strong></p>
+            <button class="btn btn-sm btn-outline" id="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
         </aside>
         <aside class="ps-10" id="lista-favoritos-container" hidden>
             <h2>Lista de Favoritos</h2>
@@ -65,6 +67,7 @@
             </div>
         </aside>
     </main>
+    <script src="assets/js/scriptHistorico.js"></script>
     <script src="assets/js/scriptIndex.js"></script>
     <footer>
         <p class="text-center">© 2026 Mercado Proz - Todos os direitos reservados</p>
