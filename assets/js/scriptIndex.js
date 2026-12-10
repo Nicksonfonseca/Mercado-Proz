@@ -169,18 +169,18 @@ function adicionarAoFavorito(id) {
     if (!produto) {
         return
     }
-
     if (estaFavoritado(id)) {
-        window.alert("Produto já está nos favoritos")
+        favoritos.splice(favoritos.findIndex(item => item.id === id), 1)
+        localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+        atualizaEstrelasFavoritos()
+        desenhaFavoritos()
         return
     }
-
     favoritos.push({
         id: produto.id,
         nome: produto.nome,
         preco: produto.preco,
-        categoria: produto.categoria,
-        img: produto.img
+        categoria: produto.categoria
     })
     localStorage.setItem("Favoritos", JSON.stringify(favoritos))
     console.table(favoritos)

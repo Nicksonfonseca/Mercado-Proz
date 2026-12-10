@@ -13,17 +13,137 @@ header h1 {
     color: white;
 }
 
-header {
-    height: 120px;
+.site-header {
+    min-height: 120px;
     background-color: rgb(3, 78, 13);
+    padding: 1rem clamp(1rem, 3vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+}
+
+.site-header #titulo {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.header-navigation,
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-navigation {
+    grid-column: 1;
+    flex-wrap: wrap;
+}
+
+.header-actions {
+    grid-column: 3;
+    justify-self: end;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.header-navigation .btn,
+.header-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: auto;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    white-space: normal;
+}
+
+.catalog-content {
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.catalog-filter {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+.catalog-filter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #28412c;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.catalog-filter select,
+.catalog-filter input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #c8d5ca;
+    border-radius: 0.65rem;
+    background-color: #fff;
+    color: #212529;
+    font: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.catalog-filter select:hover,
+.catalog-filter input:hover {
+    border-color: #7a9a7e;
+}
+
+.catalog-filter select:focus-visible,
+.catalog-filter input:focus-visible {
+    border-color: rgb(3, 78, 13);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(3, 78, 13, 0.18);
+}
+
+.catalog-filter input::placeholder {
+    color: #758078;
+}
+
+@media (max-width: 960px) {
+    .site-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.75rem;
+        text-align: center;
+    }
+
+    .header-navigation,
+    .header-actions {
+        justify-content: center;
+    }
+
+    .header-navigation {
+        width: min(100%, 25rem);
+    }
+
+    .header-navigation .btn {
+        flex: 1 1 9rem;
+    }
 }
 
 #link {
     background-color: rgb(3, 78, 13);
     color: white;
     border-color: white;
-    height: 60px;
-    width: 160px;
 }
 
 #link:hover {
@@ -58,32 +178,6 @@ h1 {
 }
 
 @media (max-width: 576px) {
-    header {
-        height: auto;
-        min-height: 120px;
-        padding: 14px 12px;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    header h1 {
-        font-size: 1.5rem;
-    }
-
-    #link {
-        position: static !important;
-        width: auto;
-        height: auto;
-        margin: 0 !important;
-        padding: 8px 14px;
-    }
-
-    .header-actions {
-        position: static !important;
-        transform: none !important;
-        margin: 0 !important;
-    }
-
     #lista-produtos {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -154,8 +248,7 @@ h1 {
     background-color: rgb(3, 78, 13);
     color: white;
     border-color: white;
-    height: 40px;
-    width: 130px;
+    min-width: 130px;
 }
 
 #btn-carrinho:hover {
@@ -166,8 +259,7 @@ h1 {
     background-color: rgb(3, 78, 13);
     color: white;
     border-color: white;
-    height: 40px;
-    width: 130px;
+    min-width: 130px;
 }
 
 #btn-favoritos:hover {
@@ -179,6 +271,7 @@ h1 {
     top: 5rem;
     right: 1rem;
     width: min(320px, calc(100% - 2rem));
+    box-sizing: border-box;
     max-height: calc(100dvh - 6rem);
     overflow-y: auto;
     z-index: 1000;
@@ -195,6 +288,7 @@ h1 {
     top: 5rem;
     left: 1rem;
     width: min(320px, calc(100% - 2rem));
+    box-sizing: border-box;
     max-height: calc(100dvh - 6rem);
     overflow-y: auto;
     z-index: 1000;
@@ -204,6 +298,11 @@ h1 {
     border: 1px solid #e6ede5;
     border-radius: 16px;
     box-shadow: 0 8px 24px #0002;
+}
+
+#lista-favoritos {
+    margin-right: 0;
+    margin-left: 0;
 }
 
 .favoritos-btn {
@@ -296,10 +395,6 @@ h1 {
     background-color: rgb(3, 78, 13);
     color: white;
     border-color: white;
-    height: 60px;
-    width: 160px;
-    margin-left: 185px;
-    padding: 8px 14px;
 }
 
 #historico:hover {
