@@ -193,6 +193,10 @@ h1 {
     color: green;
 }
 
+#lista-produtos .preco-promocional {
+    color: green;
+}
+
 #lista-produtos #categoria {
     display: table;
     margin: 0 auto;
@@ -418,4 +422,13 @@ h1 {
 
 #inicioHistorico:hover {
     background-color: rgb(2, 41, 7);
+}
+
+#oferta {
+    background: rgb(3, 78, 13);
+    color: white;
+}
+
+#precao {
+    color: green;
 }

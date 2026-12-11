@@ -11,10 +11,16 @@ function escreveNaTela(produtosLocalStorage) {
         ? produtosLocalStorage.map((produto) => `
         <div class="col">
             <div class="card h-100 shadow-sm produto-card">
-                ${produto.img ? `<img src="${produto.img}" class="card-img-top" alt="${produto.nome}">` : ""}
                 <div class="card-body">
                     <h3 class="card-title h5">${produto.nome}</h3>
-                    <p id="preco" class="fw-bold text-success mb-0">${formatadorMoeda.format(Number(produto.preco))}</p>
+                    ${produto.promocao ? 
+                        `
+                        <del>${formatadorMoeda.format(Number(produto.preco))}</del>
+                        <h4 class="fw-bold preco-promocional">${formatadorMoeda.format(Number(produto.promocao))}</h4>
+                        <span class="badge" id="oferta">Oferta</span>
+                        ` :
+                        `<p class="fw-bold product-price mb-0" id="preco">${formatadorMoeda.format(Number(produto.preco))}</p>`
+                    }
                     <p id="categoria" class="card-text text-muted">${produto.categoria}</p>
                     <button class="favorite-button${estaFavoritado(produto.id) ? " is-favorite" : ""}" type="button"
                         aria-label="${estaFavoritado(produto.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"

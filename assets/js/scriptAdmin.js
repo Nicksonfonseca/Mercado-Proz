@@ -12,12 +12,19 @@ formCadastro.onsubmit = (event) => {
     const nomeProdutoDigitado = document.getElementById("nome").value
     const precoProdutoDigitado = Number(document.getElementById("preco").value.replace(",", "."))
     const categoriaProdutoDigitado = document.getElementById("categoria").value
+    const promocaoProdutoDigitado = Number(document.getElementById("promocao").value)
 
     // 2 - Criar um objeto com esses valores
     const produto = {
         nome: nomeProdutoDigitado,
         preco: precoProdutoDigitado.toFixed(2),
-        categoria: categoriaProdutoDigitado
+        categoria: categoriaProdutoDigitado,
+        promocao: promocaoProdutoDigitado.toFixed(2)
+    }
+
+    if (produto.promocao > 0 && produto.promocao >= produto.preco) {
+        alert("Preço promocional inválido!")
+        return
     }
 
     // 3 - Pegar os valores que estão no local storage (Transformando em JSON)
@@ -85,6 +92,7 @@ function editarProduto(index) {
 
     document.getElementById("nome").value = produto.nome
     document.getElementById("preco").value = produto.preco
+    document.getElementById("promocao").vaulue = produto.promocao || ""
     document.getElementById("categoria").value = produto.categoria
     formCadastro.dataset.indiceEdicao = index
 }
